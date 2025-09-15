@@ -16,14 +16,13 @@ export class GameBoardComponent {
     private snakeX = 200;
     private snakeY = 200;
     private direction: 'up' | 'down' | 'left' | 'right' = 'right';
-
+    private snake: {x: number, y: number}[] = [];
 
     ngAfterViewInit(){
       const canvas = this.canvasRef.nativeElement; //Html
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
       this.ctx = ctx;
-
 
       this.ctx.fillStyle = 'black';
       this.ctx.fillRect(200, 200, 20, 20);
@@ -39,6 +38,8 @@ export class GameBoardComponent {
           case 'ArrowRight': this.direction = 'right'; break;
         }
       });
+
+      this.snake = [{x: this.snakeX, y: this.snakeY}];
 
       setInterval(() => {
         this.draw();
@@ -56,12 +57,9 @@ export class GameBoardComponent {
         case 'down': this.snakeY += 20; break;
       }
 
-      this.ctx.fillStyle = 'black';
-      this.ctx.fillRect(this.snakeX, this.snakeY, 20, 20);
-
-      this.ctx.fillStyle = 'red';
-      this.ctx.fillRect(this.foodX, this.foodY, 20, 20);
-
+      
+      this.snake.unshift({x: this.snakeX, y: this.snakeY})
+      
       if (this.snakeX == this.foodX && this.snakeY == this.foodY){
         
 
@@ -69,6 +67,17 @@ export class GameBoardComponent {
         this.foodY = Math.floor(Math.random()*20)*20;
         this.point+=1;
         console.log("Találat! Pontok száma: ", this.point)
+      }else{
+        this.snake.pop();
       }
+
+      //kirajzolás tömbből
+      this.ctx.fillStyle = 'black';
+      for (let part of this.snake){
+        this.ctx.fillRect(part.x, part.y, 20, 20)
+      }
+
+      this.ctx.fillStyle = 'red';
+      this.ctx.fillRect(this.foodX, this.foodY, 20, 20);
     }
 }
