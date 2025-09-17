@@ -94,16 +94,42 @@ export class GameBoardComponent {
       if (this.snakeX == this.foodX && this.snakeY == this.foodY){
         this.generateFoodPosition()
         this.point+=1;
-        console.log("Great! Your points: ", this.point)
       } else{
         this.snake.pop(); //Remove the last element from the array. (If we didn't eat)
       }
 
       //We use our 'snake' array. We draw our snake array.
-      this.ctx.fillStyle = 'limegreen';
-      for (let part of this.snake){
-        this.ctx.fillRect(part.x, part.y, this.tileSize, this.tileSize)
+      for (let i = 0; i < this.snake.length; i++) {
+        const part = this.snake[i];
+
+        if (i === 0) {
+          // HEAD
+          this.ctx.fillStyle = 'darkgreen';
+          this.ctx.fillRect(part.x, part.y, this.tileSize, this.tileSize);
+
+          // pixel-eyes
+          this.ctx.fillStyle = 'white';
+
+          if (this.direction === 'up') {
+            this.ctx.fillRect(part.x + 4, part.y + 2, 4, 4);
+            this.ctx.fillRect(part.x + this.tileSize - 8, part.y + 2, 4, 4);
+          } else if (this.direction === 'down') {
+            this.ctx.fillRect(part.x + 4, part.y + this.tileSize - 6, 4, 4);
+            this.ctx.fillRect(part.x + this.tileSize - 8, part.y + this.tileSize - 6, 4, 4);
+          } else if (this.direction === 'left') {
+            this.ctx.fillRect(part.x + 2, part.y + 4, 4, 4);
+            this.ctx.fillRect(part.x + 2, part.y + this.tileSize - 8, 4, 4);
+          } else if (this.direction === 'right') {
+            this.ctx.fillRect(part.x + this.tileSize - 6, part.y + 4, 4, 4);
+            this.ctx.fillRect(part.x + this.tileSize - 6, part.y + this.tileSize - 8, 4, 4);
+          }
+        } else {
+          // BODY
+          this.ctx.fillStyle = 'limegreen';
+          this.ctx.fillRect(part.x, part.y, this.tileSize, this.tileSize);
+        }
       }
+
 
       //The food
       this.ctx.fillStyle = "red";
